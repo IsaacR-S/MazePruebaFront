@@ -29,6 +29,7 @@
   "victoryMoves": "{moves} movimientos",
   "victoryScore": "Puntaje: {score}",
   "nextLevel": "Siguiente nivel",
+  "victoryAllCleared": "¡Completaste todos los niveles!",
   "selectLevel": "Seleccionar nivel",
   "leaderboardTitle": "Ranking · Nivel {level}",
   "leaderboardEmpty": "Aún no hay puntajes en este nivel.\n¡Sé el primero!",

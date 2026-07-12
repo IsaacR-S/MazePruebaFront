@@ -8,7 +8,9 @@ import '../../core/aspects/logger_service_adapter.dart';
 import '../../domain/arrows/services/i_level_generator.dart';
 import '../../domain/board/repositories/i_level_progress_repository.dart';
 import '../../domain/board/repositories/i_remote_progress_repository.dart';
+import '../../domain/board/services/next_level_policy.dart';
 import '../../domain/board/services/progress_reconciler.dart';
+import '../../domain/board/services/sequential_next_level_policy.dart';
 import '../../infrastructure/data_sources/local/hive_level_progress_data_source.dart';
 import '../../infrastructure/generators/graph_board_generator.dart';
 import '../../infrastructure/repositories/hive_progress_repository.dart';
@@ -30,6 +32,15 @@ final loggerServiceProvider = Provider<ILoggerService>(
 // AudioService real ya inicializado.
 final audioServiceProvider = Provider<IAudioService>(
   (_) => const SilentAudioService(),
+);
+
+// front#6: policy de "siguiente nivel" tras la victoria. Puerto tras el que la
+// pantalla de victoria decide navegar sin conocer la regla. Default lineal
+// (stub secuencial 1..12); cuando #20 integre catálogo + gating por Tier, `main`
+// lo sobreescribe con la policy apoyada en ILevelCatalog/TierGating (mismo
+// patrón de sustitución que audioServiceProvider).
+final nextLevelPolicyProvider = Provider<NextLevelPolicy>(
+  (_) => const SequentialNextLevelPolicy(),
 );
 
 // Infraestructura Hive — DataSource separado del Repository (Petros pattern).

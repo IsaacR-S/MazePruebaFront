@@ -1,26 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_arrow_maze/core/router/app_router.dart';
 import 'package:flutter_arrow_maze/core/theme/app_colors.dart';
 import 'package:flutter_arrow_maze/core/theme/app_theme.dart';
+import 'package:flutter_arrow_maze/domain/board/services/sequential_next_level_policy.dart';
 import 'package:flutter_arrow_maze/domain/board/value_objects/level_id.dart';
 import 'package:flutter_arrow_maze/l10n/app_localizations.dart';
 import 'package:flutter_arrow_maze/presentation/level_selection/level_selection_screen.dart';
 import 'package:flutter_arrow_maze/presentation/level_selection/victory_screen.dart';
+import 'package:flutter_arrow_maze/presentation/providers/dependency_providers.dart';
 
-/// MaterialApp localizada (front#4): locale 'en' fijo para aserciones en inglés.
-Widget _localizedApp({required RouteFactory onGenerateRoute}) => MaterialApp(
-      theme: AppTheme.dark(),
-      locale: const Locale('en'),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      onGenerateRoute: onGenerateRoute,
+/// MaterialApp localizada (front#4) bajo un ProviderScope (la pantalla es un
+/// ConsumerWidget desde front#6). Locale 'en' fijo para aserciones en inglés y
+/// [overrides] para inyectar la `NextLevelPolicy` que gobierna el CTA.
+Widget _localizedApp({
+  required RouteFactory onGenerateRoute,
+  List<Override> overrides = const [],
+}) =>
+    ProviderScope(
+      overrides: overrides,
+      child: MaterialApp(
+        theme: AppTheme.dark(),
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        onGenerateRoute: onGenerateRoute,
+      ),
     );
 
 /// Monta VictoryScreen detras de una ruta que inyecta [VictoryArgs], tal como
 /// hace el flujo real al ganar una partida.
-Widget _appWith(VictoryArgs? args) => _localizedApp(
+Widget _appWith(VictoryArgs? args, {List<Override> overrides = const []}) =>
+    _localizedApp(
+      overrides: overrides,
       onGenerateRoute: (_) => MaterialPageRoute<void>(
         settings: RouteSettings(arguments: args),
         builder: (_) => const VictoryScreen(),
@@ -94,10 +108,15 @@ void main() {
 
     testWidgets('should_navigate_to_next_level_id_when_next_level_tapped',
         (tester) async {
-      // Arrange: nivel 3 en curso ⇒ el siguiente debe ser el 4.
+      // Arrange: nivel 3 con rampa amplia ⇒ la policy resuelve el siguiente (4).
       LevelId? pushedLevel;
       await tester.pumpWidget(
         _localizedApp(
+          overrides: [
+            nextLevelPolicyProvider.overrideWithValue(
+              const SequentialNextLevelPolicy(totalLevels: 12),
+            ),
+          ],
           onGenerateRoute: (settings) => switch (settings.name) {
             AppRouter.game => MaterialPageRoute<void>(
                 builder: (_) {
@@ -120,6 +139,71 @@ void main() {
       // Assert
       expect(find.text('GAME'), findsOneWidget);
       expect(pushedLevel?.value, '4');
+    });
+
+    testWidgets(
+        'should_celebrate_and_hide_next_level_when_last_level_completed',
+        (tester) async {
+      // Arrange: rampa de 3 niveles y victoria en el 3 ⇒ campaña completa.
+      await tester.pumpWidget(
+        _localizedApp(
+          overrides: [
+            nextLevelPolicyProvider.overrideWithValue(
+              const SequentialNextLevelPolicy(totalLevels: 3),
+            ),
+          ],
+          onGenerateRoute: (settings) => switch (settings.name) {
+            AppRouter.levelSelection => MaterialPageRoute<void>(
+                builder: (_) => const LevelSelectionScreen(),
+              ),
+            _ => MaterialPageRoute<void>(
+                settings: RouteSettings(arguments: _args(level: '3')),
+                builder: (_) => const VictoryScreen(),
+              ),
+          },
+        ),
+      );
+
+      // Act
+      // (render only)
+
+      // Assert: sin "Next Level"; se muestra el mensaje de fin de campaña y
+      // "Back to Levels" pasa a ser el CTA primario.
+      expect(find.widgetWithText(FilledButton, 'Next Level'), findsNothing);
+      expect(find.text('You cleared every level!'), findsOneWidget);
+      expect(
+          find.widgetWithText(FilledButton, 'Back to Levels'), findsOneWidget);
+    });
+
+    testWidgets(
+        'should_return_to_level_selection_when_back_from_completed_campaign',
+        (tester) async {
+      // Arrange: campaña completa ⇒ el CTA primario "Back to Levels" navega.
+      await tester.pumpWidget(
+        _localizedApp(
+          overrides: [
+            nextLevelPolicyProvider.overrideWithValue(
+              const SequentialNextLevelPolicy(totalLevels: 3),
+            ),
+          ],
+          onGenerateRoute: (settings) => switch (settings.name) {
+            AppRouter.levelSelection => MaterialPageRoute<void>(
+                builder: (_) => const LevelSelectionScreen(),
+              ),
+            _ => MaterialPageRoute<void>(
+                settings: RouteSettings(arguments: _args(level: '3')),
+                builder: (_) => const VictoryScreen(),
+              ),
+          },
+        ),
+      );
+
+      // Act
+      await tester.tap(find.widgetWithText(FilledButton, 'Back to Levels'));
+      await tester.pumpAndSettle();
+
+      // Assert
+      expect(find.byType(LevelSelectionScreen), findsOneWidget);
     });
 
     testWidgets('should_return_to_level_selection_when_back_to_levels_tapped',

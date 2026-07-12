@@ -63,6 +63,10 @@
     }
   },
   "nextLevel": "Next Level",
+  "victoryAllCleared": "You cleared every level!",
+  "@victoryAllCleared": {
+    "description": "Shown on the victory screen after finishing the last level of the ramp, in place of the Next Level button."
+  },
   "selectLevel": "Select Level",
   "leaderboardTitle": "Ranking · Level {level}",
   "@leaderboardTitle": {
