@@ -1,0 +1,218 @@
+{
+  "@@locale": "en",
+  "appTitle": "Arrow Maze",
+  "@appTitle": {
+    "description": "Application name, shown in the OS task switcher and the game AppBar."
+  },
+  "homeTagline": "Clear the board. Slide every arrow out.",
+  "@homeTagline": {
+    "description": "Subtitle under the logo on the home screen."
+  },
+  "homePlay": "PLAY",
+  "@homePlay": {
+    "description": "Primary call-to-action button on the home screen."
+  },
+  "loginTitle": "Sign in",
+  "registerTitle": "Create account",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "confirmPasswordLabel": "Confirm password",
+  "rememberMe": "Remember me",
+  "forgotPassword": "Forgot your password?",
+  "loginButton": "Log in",
+  "registerButton": "Sign up",
+  "goToRegister": "No account? Sign up",
+  "goToLogin": "Already have an account? Sign in",
+  "emailInvalid": "Invalid email",
+  "passwordTooShort": "At least 8 characters",
+  "passwordEmpty": "Enter your password",
+  "confirmMismatch": "Passwords don't match",
+  "gameMoves": "Moves: {count}",
+  "@gameMoves": {
+    "description": "Move counter shown in the game AppBar while playing.",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "loading": "Loading...",
+  "error": "Error",
+  "defeatTitle": "Out of Moves!",
+  "defeatSummary": "{moves} moves · {strikes} strikes",
+  "@defeatSummary": {
+    "description": "Summary line on the defeat screen.",
+    "placeholders": {
+      "moves": { "type": "int" },
+      "strikes": { "type": "int" }
+    }
+  },
+  "retry": "Retry",
+  "backToLevels": "Back to Levels",
+  "levelUnavailable": "This level isn't available offline",
+  "@levelUnavailable": {
+    "description": "Game screen: shown when the level can't be fetched and isn't cached."
+  },
+  "levelLoadError": "This level couldn't be loaded",
+  "@levelLoadError": {
+    "description": "Game screen: terminal error for a missing or corrupted level."
+  },
+  "hintTooltip": "Show solution",
+  "@hintTooltip": {
+    "description": "Tooltip of the lightbulb hint button that replays the server solution on eligible hard levels."
+  },
+  "hintError": "Couldn't load the hint. Try again.",
+  "@hintError": {
+    "description": "Snackbar shown when fetching the auto-solve solution fails or times out; the game stays intact."
+  },
+  "victoryTitle": "Board Cleared!",
+  "victoryMoves": "{moves} moves",
+  "@victoryMoves": {
+    "description": "Move count shown on the victory screen.",
+    "placeholders": {
+      "moves": { "type": "int" }
+    }
+  },
+  "victoryScore": "Score: {score}",
+  "@victoryScore": {
+    "description": "Score shown on the victory screen.",
+    "placeholders": {
+      "score": { "type": "int" }
+    }
+  },
+  "nextLevel": "Next Level",
+  "selectLevel": "Select Level",
+  "campaignComplete": "You've completed all levels!",
+  "@campaignComplete": {
+    "description": "Shown on the victory screen after clearing the last level in the catalog."
+  },
+  "levelsLoadError": "Couldn't load levels",
+  "@levelsLoadError": {
+    "description": "Shown on the level selection screen when the catalog or progress fails to load."
+  },
+  "tierLabel": "Tier {rank}",
+  "@tierLabel": {
+    "description": "Section header for a difficulty tier on the level selection screen.",
+    "placeholders": {
+      "rank": { "type": "int" }
+    }
+  },
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "leaderboardTitle": "Ranking · Level {level}",
+  "@leaderboardTitle": {
+    "description": "Leaderboard screen AppBar title for a given level.",
+    "placeholders": {
+      "level": { "type": "String" }
+    }
+  },
+  "leaderboardEmpty": "No scores on this level yet.\nBe the first!",
+  "leaderboardError": "Couldn't load the ranking.",
+  "viewLeaderboard": "View ranking",
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Title of the settings screen and tooltip of the home gear icon."
+  },
+  "settingsAudioSection": "Audio",
+  "@settingsAudioSection": {
+    "description": "Header of the audio section in settings."
+  },
+  "settingsMusic": "Music",
+  "@settingsMusic": {
+    "description": "Label of the background-music (BGM) toggle in settings."
+  },
+  "settingsSfx": "Sound effects",
+  "@settingsSfx": {
+    "description": "Label of the sound-effects (SFX) toggle in settings."
+  },
+  "settingsLanguageSection": "Language",
+  "@settingsLanguageSection": {
+    "description": "Header of the language section in settings."
+  },
+  "languageSpanish": "Spanish",
+  "@languageSpanish": {
+    "description": "Name of the Spanish language option in the language selector."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Name of the English language option in the language selector."
+  },
+  "languageSystem": "System",
+  "@languageSystem": {
+    "description": "Language option that follows the device/OS locale (no explicit preference)."
+  },
+  "generateBoard": "Generate level",
+  "@generateBoard": {
+    "description": "Home CTA that opens the board generator configurator (front#37)."
+  },
+  "configuratorTitle": "Generate board",
+  "@configuratorTitle": {
+    "description": "Title of the generated-board configurator screen (front#37)."
+  },
+  "configColumns": "Columns",
+  "@configColumns": {
+    "description": "Label of the columns selector in the configurator."
+  },
+  "configRows": "Rows",
+  "@configRows": {
+    "description": "Label of the rows selector in the configurator."
+  },
+  "configDifficulty": "Difficulty",
+  "@configDifficulty": {
+    "description": "Label of the difficulty selector in the configurator."
+  },
+  "configTimed": "Timed",
+  "@configTimed": {
+    "description": "Label of the timed-mode toggle in the configurator."
+  },
+  "configSeedOptional": "Seed (optional)",
+  "@configSeedOptional": {
+    "description": "Label/hint of the optional seed text field in the configurator."
+  },
+  "configSeedInvalid": "Seed must be a whole number",
+  "@configSeedInvalid": {
+    "description": "Validation message shown when the optional seed is not a valid integer."
+  },
+  "configPlay": "Play",
+  "@configPlay": {
+    "description": "CTA that generates the board and starts the generated session; disabled while the seed input is invalid."
+  },
+  "seedLabel": "Seed {seed}",
+  "@seedLabel": {
+    "description": "Subtle display of the generation seed in the HUD and post-game screen.",
+    "placeholders": {
+      "seed": { "type": "int" }
+    }
+  },
+  "copySeed": "Copy seed",
+  "@copySeed": {
+    "description": "Tooltip/label of the button that copies the generation seed to the clipboard."
+  },
+  "seedCopied": "Seed copied to clipboard",
+  "@seedCopied": {
+    "description": "Snackbar confirmation shown after copying the seed."
+  },
+  "generatedClearedTitle": "Board cleared!",
+  "@generatedClearedTitle": {
+    "description": "Victory title of the generated-board post-game screen (no score/stars)."
+  },
+  "generatedLostTitle": "Out of moves!",
+  "@generatedLostTitle": {
+    "description": "Defeat title of the generated-board post-game screen."
+  },
+  "generatedAnotherBoard": "Another board",
+  "@generatedAnotherBoard": {
+    "description": "Post-game action: regenerate with the same config but a new seed."
+  },
+  "generatedRepeat": "Replay",
+  "@generatedRepeat": {
+    "description": "Post-game action: regenerate the identical board (same seed and config)."
+  },
+  "generatedChangeParams": "Change parameters",
+  "@generatedChangeParams": {
+    "description": "Post-game action: go back to the configurator."
+  },
+  "generatedExit": "Exit",
+  "@generatedExit": {
+    "description": "Post-game action: return to the home screen."
+  }
+}
